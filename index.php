@@ -1,7 +1,17 @@
 <?php
+
+declare(strict_types=1);
+
 const API_URL = 'https://whenisthenextmcufilm.com/api';
 
 
+// Con file_get_contents Principalmente para el metodo GET
+function get_data(string $url): array
+{
+  $result = file_get_contents($url);
+  $data = json_decode($result, true);
+  return $data;
+}
 // Con CURL 
 /*
 $ch = curl_init(API_URL);
@@ -14,10 +24,8 @@ $data = json_decode($result, true);
 print_r($data);
 */
 
-// Con file_get_contents Principalmente para el metodo GET
-$result = file_get_contents(API_URL);
-$data = json_decode($result, true);
 //print_r($data);
+$data = get_data(API_URL);
 
 ?>
 
